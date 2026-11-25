@@ -2,6 +2,10 @@
 
 ## Unreleased changes
 
+### New
+
+* AT4-1812 add speed of light
+
 ### Fixed
 
 * AT4-598 update DM to proper unit
