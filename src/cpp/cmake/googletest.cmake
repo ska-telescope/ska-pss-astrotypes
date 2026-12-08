@@ -24,12 +24,6 @@ else()
 endif()
 
 if(NOT GTEST_INCLUDE_DIR)
-    if(APPLE)
-        add_definitions(-DGTEST_USE_OWN_TR1_TUPLE=1)
-    else()
-        add_definitions(-DGTEST_USE_OWN_TR1_TUPLE=0)
-    endif()
-
     set(GTEST_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/googletest/googletest-src/googletest/include)
     set(GMOCK_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/googletest/googletest-src/googlemock/include)
     set(GTEST_LIBRARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/thirdparty/googletest)
