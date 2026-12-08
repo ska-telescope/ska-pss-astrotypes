@@ -9,6 +9,7 @@
 ### Fixed
 
 * AT4-598 update DM to proper unit
+* AT4-1369 update CMake to allow doc builds to succeed when using CMake4
 
 ## 1.0.0 (2025-06-09)
 
