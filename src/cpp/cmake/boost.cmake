@@ -22,19 +22,21 @@ endif()
 
 # If no boost install is found, use the included third-party boost/units
 if(NOT Boost_FOUND)
+    set(_thirdparty_boost_dir ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/boost/1.65)
+    if(NOT EXISTS ${_thirdparty_boost_dir}/boost/units/quantity.hpp)
+        message(FATAL_ERROR "No Boost install found and thirdparty boost/units missing from ${_thirdparty_boost_dir}")
+    endif()
     message(STATUS "Using thirdparty boost.")
-    # We do not use find_package(Boost ...) here, as that calls FindBoost.cmake, which requires libraries to exist, and boost::units is header-only
-    set(Boost_INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/boost/1.65 CACHE PATH "" FORCE)
+    # boost::units is header-only, so the thirdparty copy provides headers only (no Boost_LIBRARIES)
+    set(Boost_FOUND TRUE)
+    set(Boost_INCLUDE_DIRS ${_thirdparty_boost_dir})
     set(Boost_MAJOR_VERSION 1)
     set(Boost_MINOR_VERSION 65)
 endif()
 
-if(Boost_FOUND)
-    # Set some variables to match the CMake conventions found in doc/cmake_conventions.md
-    set(BOOST_FOUND ${Boost_FOUND})
-    set(BOOST_INCLUDE_DIRS ${Boost_INCLUDE_DIRS})
-    set(BOOST_LIBRARIES ${Boost_LIBRARIES})
-    set(BOOST_MAJOR_VERSION ${Boost_MAJOR_VERSION})
-    set(BOOST_MINOR_VERSION ${Boost_MINOR_VERSION})
-endif(Boost_FOUND)
-
+# Set some variables to match the CMake conventions found in doc/cmake_conventions.md
+set(BOOST_FOUND ${Boost_FOUND})
+set(BOOST_INCLUDE_DIRS ${Boost_INCLUDE_DIRS})
+set(BOOST_LIBRARIES ${Boost_LIBRARIES})
+set(BOOST_MAJOR_VERSION ${Boost_MAJOR_VERSION})
+set(BOOST_MINOR_VERSION ${Boost_MINOR_VERSION})
