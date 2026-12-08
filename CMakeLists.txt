@@ -26,7 +26,7 @@
 #
 #===============================================================================
 
-# Specify minumum CMake version required
+# Specify minimum CMake version required
 cmake_minimum_required(VERSION 3.14)
 
 # CMake setup
