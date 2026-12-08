@@ -9,6 +9,11 @@ endif()
 # Check if the user wants to use the included boost, regardless of if they have a existing install
 if(NOT USE_THIRDPARTY_BOOST)
     if(NOT Boost_FOUND)
+        # CMake >= 3.30 removes FindBoost (CMP0167); use the BoostConfig.cmake shipped with Boost >= 1.70 instead.
+        # Guarded because older CMake versions do not know this policy.
+        if(POLICY CMP0167)
+            cmake_policy(SET CMP0167 NEW)
+        endif()
         message(STATUS "Checking for an installed boost...")
         # Check for an existing boost install
         find_package(Boost QUIET)
