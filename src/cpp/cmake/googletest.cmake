@@ -1,6 +1,3 @@
-# googletest build - must be built with the same compiler flags
-# googletest build - must be built with the same compiler flags
-cmake_minimum_required(VERSION 3.14)
 include(FetchContent)
 
 set(GTEST_VERSION "v1.14.0")
@@ -10,7 +7,6 @@ set(FETCHCONTENT_BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/googletest")
 find_package(GTest)
 if(GTest_FOUND)
   message("GTest found")
-
 else()
   message("GTest not found. Fetching Googletest version ${GTEST_VERSION}")
   FetchContent_Declare(
