@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.14)
 include(FetchContent)
 
-set(GTEST_VERSION "release-1.12.1")
+set(GTEST_VERSION "v1.14.0")
 #set the destination directory for the download of googletest
 set(FETCHCONTENT_BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/googletest")
 
