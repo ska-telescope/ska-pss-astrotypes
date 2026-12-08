@@ -26,14 +26,13 @@
 #
 #===============================================================================
 
-# Specify minumum cmake version required
-cmake_minimum_required(VERSION 3.13 FATAL_ERROR)
+# Specify minumum CMake version required
+cmake_minimum_required(VERSION 3.14)
 
 # CMake setup
 list(INSERT CMAKE_MODULE_PATH 0 ${CMAKE_SOURCE_DIR}/cmake)
 
 # Set project version
-include(git_version)
 set(VERSION_MAJOR 1)
 set(VERSION_MINOR 0)
 set(VERSION_PATCH 0)
@@ -41,6 +40,8 @@ set(PROJECT_VERSION "${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}")
 
 # Specify project name and version
 project(astrotypes VERSION ${PROJECT_VERSION})
+
+include(git_version)
 
 enable_testing()
 
