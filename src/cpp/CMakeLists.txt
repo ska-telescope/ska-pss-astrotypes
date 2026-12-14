@@ -30,7 +30,7 @@
 #===============================================================================
 
 # Specify project name and programming language
-project(astrotypes CXX)
+project(astrotypes VERSION ${PROJECT_VERSION} LANGUAGES CXX)
 
 # CMake setup
 list(INSERT CMAKE_MODULE_PATH 0 ${CMAKE_CURRENT_SOURCE_DIR}/cmake)

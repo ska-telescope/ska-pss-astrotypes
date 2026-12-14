@@ -26,27 +26,24 @@
 #
 #===============================================================================
 
-# Specify project name and minumum cmake version
-project(astrotypes)
-if(COMMAND cmake_policy)
-    cmake_policy(SET CMP0003 NEW) # use full paths to libraries on the link line
-    cmake_policy(SET CMP0000 OLD) # don't complain about not having a minimum cmake version
-
-    if(${CMAKE_MAJOR_VERSION} GREATER 2)
-        cmake_policy(SET CMP0048 OLD) # don't let cmake control the version variables
-    endif()
-endif()
-enable_testing()
+# Specify minimum CMake version required
+cmake_minimum_required(VERSION 3.14)
 
 # CMake setup
 list(INSERT CMAKE_MODULE_PATH 0 ${CMAKE_SOURCE_DIR}/cmake)
 
-# Project version
-include(git_version)
+# Set project version
 set(VERSION_MAJOR 1)
 set(VERSION_MINOR 0)
 set(VERSION_PATCH 0)
-set(PROJECT_VERSION "${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH} ${PROJECT_SOURCE_VERSION}")
+set(PROJECT_VERSION "${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}")
+
+# Specify project name and version
+project(astrotypes VERSION ${PROJECT_VERSION})
+
+include(git_version)
+
+enable_testing()
 
 # Installations
 if(NOT MODULES_INSTALL_DIR)
